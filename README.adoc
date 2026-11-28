@@ -2,7 +2,7 @@
 
 image:https://img.shields.io/github/license/ppichler94/Advent-Of-Code[License: MIT]
 image:https://img.shields.io/badge/Advent%20of%20Code-2021--2025-orange[Advent of Code 2021-2025]
-image:https://img.shields.io/badge/Kotlin-2.1-blue[Kotlin 2.1]
+image:https://img.shields.io/badge/Kotlin-2.4.10-blue[Kotlin 2.4.10]
 image:https://img.shields.io/github/last-commit/ppichler94/Advent-Of-Code-Kotlin[last commit]
 
 My Solutions for the Advent of Code challenges in Kotlin (see https://adventofcode.com/)
@@ -10,3 +10,9 @@ My Solutions for the Advent of Code challenges in Kotlin (see https://adventofco
 The input is automatically downloaded and the solution submitted.
 To reduce the load of the https://adventofcode.com/ API, the input and result are cached in the `.data` folder.
 If you want to invalidate the cache, you have to delete the respective file.
+
+== Build and run
+
+The repository-pinned Kotlin Toolchain wrapper downloads the required CLI on first use and provisions JDK 25 if needed.
+Build the project with `./kotlin build` on Unix-like systems or `kotlin.bat build` on Windows.
+To run an individual puzzle, use the IDE run icon beside its `main()` function.

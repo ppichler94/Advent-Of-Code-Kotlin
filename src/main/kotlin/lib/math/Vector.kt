@@ -138,6 +138,16 @@ operator fun Vector.plus(other: Vector) = Vector((data zip other.data).map { it.
 
 operator fun <T : Vector> T.minus(other: Vector) = Vector((data zip other.data).map { it.first - it.second })
 
+fun Vector.distanceTo(other: Vector): Float {
+    require(size == other.size) { "Vectors must have the same number of dimensions" }
+    val distanceSquared =
+        data.indices.sumOf { index ->
+            val difference = data[index].toDouble() - other.data[index]
+            difference * difference
+        }
+    return sqrt(distanceSquared).toFloat()
+}
+
 operator fun <T : Vector> T.times(other: Int) = Vector(data.map { it * other })
 
 operator fun <T : Vector> T.times(other: Float) = Vector(data.map { (it * other).toInt() })

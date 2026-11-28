@@ -1,0 +1,17 @@
+product: jvm/app
+layout: maven-like
+
+repositories:
+  - https://repo.maven.apache.org/maven2
+
+dependencies:
+  - org.jsoup:jsoup:1.15.3
+  - org.jetbrains.kotlinx:multik-core:0.2.2
+  - org.jetbrains.kotlinx:multik-default:0.2.2
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+  kotlin:
+    version: 2.4.10
