@@ -44,3 +44,5 @@ replay_pid*
 # Ignore build output directory
 build
 .data/
+
+.session_id
