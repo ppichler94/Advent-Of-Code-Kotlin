@@ -1,6 +1,11 @@
 package lib.aoc
 
+import java.util.Locale
 import lib.Util
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.microseconds
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
@@ -32,9 +37,8 @@ abstract class Part {
 
     private fun runTest(testCase: TestCase): Boolean {
         print("  ")
-        parse(testCase.input)
-        val timedValue = measureTimedValue { compute() }
-        val (solution, runtime) = timedValue
+        val (_, parseRuntime) = measureTimedValue { parse(testCase.input) }
+        val (solution, computeRuntime) = measureTimedValue { compute() }
         val successful = testCase.expected.isEmpty() || solution == testCase.expected
         print(Util.colored(">> ", if (successful) Util.Color.GREEN else Util.Color.RED))
         print("TestCase '${testCase.name}' ")
@@ -44,16 +48,15 @@ abstract class Part {
             print(Util.colored("failed", Util.Color.RED))
             print(" Expected: ${testCase.expected}")
         }
-        print(" Result: $solution Runtime: ${runtime.toString(DurationUnit.SECONDS, 3)}\n")
+        print(" Result: $solution ${formatTimings(parseRuntime, computeRuntime)}\n")
         return successful
     }
 
     private fun runPuzzle(inputData: String): String {
         println("Running puzzle...")
-        parse(inputData)
-        val timedValue = measureTimedValue { compute() }
-        val (solution, runtime) = timedValue
-        println("  >> Runtime: ${runtime.toString(DurationUnit.SECONDS, 3)}")
+        val (_, parseRuntime) = measureTimedValue { parse(inputData) }
+        val (solution, computeRuntime) = measureTimedValue { compute() }
+        println("  >> ${formatTimings(parseRuntime, computeRuntime)}")
         return solution
     }
 
@@ -63,4 +66,19 @@ abstract class Part {
         get() = null
 
     abstract val exampleAnswer: String
+}
+
+internal fun formatTimings(parseRuntime: Duration, computeRuntime: Duration): String {
+    val totalRuntime = parseRuntime + computeRuntime
+    return "Parse: ${formatDuration(parseRuntime)} Compute: ${formatDuration(computeRuntime)} Total: ${formatDuration(totalRuntime)}"
+}
+
+private fun formatDuration(duration: Duration): String {
+    val (value, unit) = when {
+        duration < 1.microseconds -> duration.toDouble(DurationUnit.NANOSECONDS) to "ns"
+        duration < 1.milliseconds -> duration.toDouble(DurationUnit.MICROSECONDS) to "µs"
+        duration < 1.seconds -> duration.toDouble(DurationUnit.MILLISECONDS) to "ms"
+        else -> duration.toDouble(DurationUnit.SECONDS) to "s"
+    }
+    return String.format(Locale.ROOT, "%.2f %s", value, unit)
 }
