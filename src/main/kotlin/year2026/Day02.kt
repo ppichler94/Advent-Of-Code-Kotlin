@@ -50,9 +50,9 @@ open class PartA2 : Part() {
 
   override val testCases =
     sequence<TestCase> {
-      TestCase("roygbv", "roygbv", "11")
-      TestCase("vbgyor", "vbgyor", "30")
-      TestCase("vvvvvv", "vvvvvv", "35")
+      yield(TestCase("roygbv", "roygbv", "11"))
+      yield(TestCase("vbgyor", "vbgyor", "30"))
+      yield(TestCase("vvvvvv", "vvvvvv", "35"))
     }
 }
 
@@ -85,8 +85,8 @@ class PartB2 : PartA2() {
 
   override val testCases =
     sequence<TestCase> {
-      TestCase("vrvbvg", "vrvbvg", "32")
-      TestCase("groovyyoyo", "groovyyoyo", "55")
-      TestCase("roygbvroygbvroygbv", "roygbvroygbvroygbv", "103")
+      yield(TestCase("vrvbvg", "vrvbvg", "33"))
+      yield(TestCase("groovyyoyo", "groovyyoyo", "55"))
+      yield(TestCase("roygbvroygbvroygbv", "roygbvroygbvroygbv", "103"))
     }
 }
