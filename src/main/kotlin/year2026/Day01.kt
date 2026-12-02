@@ -17,8 +17,8 @@ open class PartA1 : Part() {
 
   override fun compute(): String {
     return numbers
-      .groupBy { it }
-      .mapValues { it.value.size }
+      .groupingBy { it }
+      .eachCount()
       .entries
       .sortedBy { it.value }
       .reversed()
@@ -34,8 +34,8 @@ open class PartA1 : Part() {
 class PartB1 : PartA1() {
   override fun compute(): String {
     return numbers
-      .groupBy { it }
-      .mapValues { it.value.size }
+      .groupingBy { it }
+      .eachCount()
       .entries
       .sortedBy { it.value }
       .take(3)
