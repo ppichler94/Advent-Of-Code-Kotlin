@@ -78,6 +78,12 @@ data class MutableGrid2d<T>(
         check(position.size == 2) { "Position must be of size 2" }
         content[position[1]][position[0]] = value
     }
+
+  operator fun set(x: Int, y: Int, value: T) {
+    set(Position.at(x, y), value)
+  }
+
+  operator fun get(x: Int, y: Int) = content[y][x]
 }
 
 /**
